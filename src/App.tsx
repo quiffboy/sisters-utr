@@ -12,7 +12,7 @@ function App() {
   const volume = volumeMatch ? Number(volumeMatch[1]) : null;
   const totalEditions = Number(import.meta.env.VITE_TOTAL_EDITIONS);
   const isVolumePage = volume !== null && Number.isSafeInteger(volume) && volume <= totalEditions;
-  const siteTitle = "The Sisters of Mercy - Underneath The Rock - UTR Fanzine";
+  const siteTitle = "The Sisters of Mercy - Underneath The Rock - UTR Magazine";
   const pageTitle = path === "/" ? siteTitle : isVolumePage ? `UTR ${volume} - ${siteTitle}` : `Page not found - ${siteTitle}`;
 
   useEffect(() => {
