@@ -20,7 +20,7 @@ export const Covers = () => {
                 {totalEditions === 0 && <p className="text-center">Coming soon.</p>}
                 {totalEditions > 0 &&
                     <>
-                        <div className="row row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-6 g-3">
+                        <div className="row row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-3">
                             {totalEditions > 0 && imageTitleCards}
                         </div>
                     </>
