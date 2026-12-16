@@ -10,7 +10,7 @@ export function Header() {
                 <div className="container border-bottom border-subtle pb-2">
                     <div>
                         <img src={heartlandLogo} alt="Heartland Logo" width="36" height="36" className="me-2 my-1" />
-                        <span className="heading text-uppercase ls-1 d-none">scrapbook.myheartland.co.uk</span>
+                        <span className="heading text-uppercase ls-1 d-none">utr.myheartland.co.uk</span>
                     </div>
                     <div className='my-3'>
                         <a href="https://myheartland.co.uk" className="me-3 text-white" title='Heartland Forum'>
