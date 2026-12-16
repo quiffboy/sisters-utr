@@ -12,7 +12,7 @@ export const Footer = () => {
                 <div className="row">
                     <div className="col-12 col-md-6">
                         <p className="mb-1">UTR originally published by <strong>The Reptile House</strong></p>
-                        {/* <p className="mb-1">Scans kindly provided by forum member <strong>Gaijin</strong></p> */}
+                        <p className="mb-1">Scans kindly provided by forum members <strong>Gaijin</strong> and <strong>dtsom</strong></p>
                         <p className="mb-1">
                             Made with <FaHeart className=" mb-1" /> by{' '}
                             <a href="https://quiff.report" className="text-decoration-none">
