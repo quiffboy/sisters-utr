@@ -11,12 +11,16 @@ export const EditionCover = ({ src, height }: { src: string; height: number }) =
     return (
         <>
             <div className="card shadow-sm h-100">
-                <a href={`/utr${volume}/`}>
+                <a href={`/utr${volume}/`} className="position-relative d-block overflow-hidden">
                     <img
                         src={imageSrc}
                         className="card-img-top"
                         alt={`UTR ${volume} cover`}
                     />
+                    <span className="cover-ribbon " aria-label={`UTR ${volume} - ${pubDate}`}>
+                        UTR {convertToRomanNumerals(volume)} <br />
+                        <span className="fw-bold">{pubDate}</span>
+                    </span>
                 </a>
                 <div className="card-body px-2 d-flex flex-column">
                     <div className="mt-auto">
