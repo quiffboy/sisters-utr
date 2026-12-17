@@ -28,6 +28,7 @@ export const Footer = () => {
                     </div>
                     <div className="col text-md-end">
                         <p className="mb-4 small text-secondary">Preserved for historical and archival purposes. All original copyrights remain with their respective owners. Rights holders with concerns are welcome to contact us.</p>
+                        <p className="mb-4 small text-secondary">Download the full archive: <a href="https://assets.myheartland.co.uk/utr/UnderneathTheRock.zip" className="text-decoration-none">UnderneathTheRock.zip</a> (~378mb)</p>
                         <p className="mt-4">
                             <a href="https://myheartland.co.uk" className="text-decoration-none">
                                 <IoIosChatbubbles className="mb-1 me-1" />Join the discussion on Heartland Forum
