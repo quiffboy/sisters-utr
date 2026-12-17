@@ -1,10 +1,11 @@
+import type { ReactElement } from "react";
 import { EditionCover } from "./cover";
 
 const totalEditions = parseInt(import.meta.env.VITE_TOTAL_EDITIONS);
 const thumbHeight = parseInt(import.meta.env.VITE_THUMBNAIL_HEIGHT);
 
 //call the card component in a loop up to max pagenumber
-const imageTitleCards: any[] = [];
+const imageTitleCards: ReactElement[] = [];
 for (let i = 1; i <= totalEditions; i++) {
     imageTitleCards.push(
         <div className="col" key={i}>

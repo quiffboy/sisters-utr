@@ -45,14 +45,14 @@ export const ImageCard = ({ volume, page, total, height }: { volume: number; pag
 
     return (
         <>
-            <div className="card shadow-sm">
+            <div className="card shadow-sm h-100">
                 <a onClick={handleShow} style={{ cursor: 'pointer' }}>
                     <img
                         src={`${getPageImageUrl(volume, page)}?height=${height}`}
                         className="card-img-top"
                         alt={`Page ${page}`}
                     />
-                </a>
+                </a>    
                 <div className="card-body px-2">
                     <div className="d-flex justify-content-between align-items-center">
                         <small className="text-body-tertiary">Page {page} <span className='d-none d-lg-inline-block'>/ {total}</span></small>
