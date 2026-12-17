@@ -61,7 +61,7 @@ export function Header() {
                     </div>
                 </div>
             </div>
-            <Offcanvas className="d-md-none" show={showNav} onHide={() => setShowNav(false)} placement="end" data-bs-theme="dark">
+            <Offcanvas className="d-md-none bg-utr-content" show={showNav} onHide={() => setShowNav(false)} placement="end" data-bs-theme="dark">
                 <Offcanvas.Header closeButton>
                     <Offcanvas.Title><span className="fs-4">Navigation</span></Offcanvas.Title>
                 </Offcanvas.Header>
