@@ -24,7 +24,7 @@ export function Header() {
                         <a href="https://x.com/heartlandforum" className="ms-3 me-3 text-white" title='Follow us on X/Twitter'>
                             <FaXTwitter className='mb-1' />
                         </a>
-                        <a href="https://bsky.app/profile/heartlandforum.bsky.social" className="ms-3 me-2 text-white" title='Follow us on Bluesky'>
+                        <a href="https://bsky.app/profile/heartlandforum.bsky.social" className="ms-3 me-3 text-white" title='Follow us on Bluesky'>
                             <FaBluesky className='mb-1' />
                         </a>
                         <a href="https://www.paypal.com/donate/?hosted_button_id=XA3HTJFWBN4WY" className="ms-3 me-2 text-white" title='Support us on PayPal'>
