@@ -8,7 +8,18 @@ export function Header() {
             <div className="navbar navbar-dark navbar-fade">
                 <div className="container pb-2">
                     <div>
-                        <img src={heartlandLogo} alt="Heartland Logo" width="36" height="36" className="me-2 my-1" />
+                        <span
+                            role="img"
+                            aria-label="Heartland Logo"
+                            className="d-inline-block align-middle me-2 my-1"
+                            style={{
+                                width: 36,
+                                height: 36,
+                                backgroundColor: 'currentColor',
+                                mask: `url("${heartlandLogo}") center / contain no-repeat`,
+                                WebkitMask: `url("${heartlandLogo}") center / contain no-repeat`,
+                            }}
+                        />
                         <span className="heading text-uppercase ls-1 d-none">utr.myheartland.co.uk</span>
                     </div>
                     <div className='my-3'>
