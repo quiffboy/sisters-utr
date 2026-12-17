@@ -18,7 +18,7 @@ export function Header() {
                         <a href="https://sisterswiki.org" className="ms-3 me-3 text-white text-decoration-none" title='Sisters Wiki'>
                             <IoStarOutline className='mb-1' /> <span className='d-none d-md-inline small'>SistersWiki</span>
                         </a>
-                        <a href="https://scrapbook.myheartland.co.uk" className="ms-3 me-3 text-white text-decoration-none" title='Sisters Wiki'>
+                        <a href="https://scrapbook.myheartland.co.uk" className="ms-3 me-3 text-white text-decoration-none" title='Sisters Scrapbook 1982 - 1985'>
                             <FaBook className='mb-1' /> <span className='d-none d-md-inline small'>Scrapbook 1982 - 1985</span>
                         </a>
                         <a href="https://x.com/heartlandforum" className="ms-3 me-3 text-white" title='Follow us on X/Twitter'>
