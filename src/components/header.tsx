@@ -1,5 +1,5 @@
 import heartlandLogo from '../assets/hl-logo.svg'
-import { FaBluesky, FaGlobe, FaXTwitter, FaBook } from 'react-icons/fa6'
+import { FaBluesky, FaGlobe, FaXTwitter, FaBook, FaPaypal } from 'react-icons/fa6'
 import { IoStarOutline } from 'react-icons/io5'
 
 export function Header() {
@@ -26,6 +26,9 @@ export function Header() {
                         </a>
                         <a href="https://bsky.app/profile/heartlandforum.bsky.social" className="ms-3 me-2 text-white" title='Follow us on Bluesky'>
                             <FaBluesky className='mb-1' />
+                        </a>
+                        <a href="https://www.paypal.com/donate/?hosted_button_id=XA3HTJFWBN4WY" className="ms-3 me-2 text-white" title='Support us on PayPal'>
+                            <FaPaypal className='mb-1' />
                         </a>
                     </div>
                 </div>
