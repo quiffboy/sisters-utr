@@ -1,6 +1,41 @@
+import { useEffect, useState } from 'react';
 import Dropdown from 'react-bootstrap/Dropdown';
 
+type ThemeMode = 'light' | 'dark' | 'auto';
+
+const getInitialMode = (): ThemeMode => {
+    const savedMode = localStorage.getItem('theme');
+    return savedMode === 'light' || savedMode === 'dark' || savedMode === 'auto'
+        ? savedMode
+        : 'auto';
+};
+
 export const ModePicker = () => {
+    const [mode, setMode] = useState<ThemeMode>(getInitialMode);
+
+    useEffect(() => {
+        const colorScheme = window.matchMedia('(prefers-color-scheme: dark)');
+        const applyTheme = () => {
+            const theme = mode === 'auto' ? (colorScheme.matches ? 'dark' : 'light') : mode;
+            document.documentElement.setAttribute('data-bs-theme', theme);
+        };
+
+        applyTheme();
+        colorScheme.addEventListener('change', applyTheme);
+        return () => colorScheme.removeEventListener('change', applyTheme);
+    }, [mode]);
+
+    const selectMode = (nextMode: ThemeMode) => {
+        localStorage.setItem('theme', nextMode);
+        setMode(nextMode);
+    };
+
+    const activeIcon = mode === 'light'
+        ? '#sun-fill'
+        : mode === 'dark'
+            ? '#moon-stars-fill'
+            : '#circle-half';
+
     return (
         <>
             <svg xmlns="http://www.w3.org/2000/svg" className="d-none">
@@ -31,69 +66,64 @@ export const ModePicker = () => {
 
             <Dropdown className="dropdown bd-mode-toggle">
                 <Dropdown.Toggle 
-                    className="btn btn-bd-primary py-2 dropdown-toggle d-flex align-items-center"
+                    className="btn btn-outline-light py-2 dropdown-toggle d-flex align-items-center"
                     id="bd-theme"
                     type="button"
-                    aria-expanded="false"
-                    data-bs-toggle="dropdown"
-                    aria-label="Toggle theme (auto)"
+                    aria-label={`Toggle theme (${mode})`}
                 >
                     <svg className="bi my-1 theme-icon-active" aria-hidden="true">
-                        <use href="#circle-half"></use>
+                        <use href={activeIcon}></use>
                     </svg>
                     <span className="visually-hidden" id="bd-theme-text">Toggle theme</span>
                 </Dropdown.Toggle>
                 <Dropdown.Menu
                     className="dropdown-menu dropdown-menu-end shadow"
-                    aria-labelledby="bd-theme-text"
+                    aria-labelledby="bd-theme"
                 >
-                    <Dropdown.Item className="px-0">
-                        <button
-                            type="button"
-                            className="dropdown-item d-flex align-items-center"
-                            data-bs-theme-value="light"
-                            aria-pressed="false"
-                        >
-                            <svg className="bi me-2 opacity-50" aria-hidden="true">
-                                <use href="#sun-fill"></use>
-                            </svg>
-                            Light
-                            <svg className="bi ms-auto d-none" aria-hidden="true">
-                                <use href="#check2"></use>
-                            </svg>
-                        </button>
+                    <Dropdown.Item
+                        as="button"
+                        className="d-flex align-items-center"
+                        active={mode === 'light'}
+                        aria-pressed={mode === 'light'}
+                        onClick={() => selectMode('light')}
+                    >
+                        <svg className="bi me-2 opacity-50" aria-hidden="true">
+                            <use href="#sun-fill"></use>
+                        </svg>
+                        Light
+                        <svg className={`bi ms-auto ${mode === 'light' ? '' : 'd-none'}`} aria-hidden="true">
+                            <use href="#check2"></use>
+                        </svg>
                     </Dropdown.Item>
-                    <Dropdown.Item className="px-0">
-                        <button
-                            type="button"
-                            className="dropdown-item d-flex align-items-center"
-                            data-bs-theme-value="dark"
-                            aria-pressed="false"
-                        >
-                            <svg className="bi me-2 opacity-50" aria-hidden="true">
-                                <use href="#moon-stars-fill"></use>
-                            </svg>
-                            Dark
-                            <svg className="bi ms-auto d-none" aria-hidden="true">
-                                <use href="#check2"></use>
-                            </svg>
-                        </button>
+                    <Dropdown.Item
+                        as="button"
+                        className="d-flex align-items-center"
+                        active={mode === 'dark'}
+                        aria-pressed={mode === 'dark'}
+                        onClick={() => selectMode('dark')}
+                    >
+                        <svg className="bi me-2 opacity-50" aria-hidden="true">
+                            <use href="#moon-stars-fill"></use>
+                        </svg>
+                        Dark
+                        <svg className={`bi ms-auto ${mode === 'dark' ? '' : 'd-none'}`} aria-hidden="true">
+                            <use href="#check2"></use>
+                        </svg>
                     </Dropdown.Item>
-                    <Dropdown.Item className="px-0">
-                        <button
-                            type="button"
-                            className="dropdown-item d-flex align-items-center active"
-                            data-bs-theme-value="auto"
-                            aria-pressed="true"
-                        >
-                            <svg className="bi me-2 opacity-50" aria-hidden="true">
-                                <use href="#circle-half"></use>
-                            </svg>
-                            Auto
-                            <svg className="bi ms-auto d-none" aria-hidden="true">
-                                <use href="#check2"></use>
-                            </svg>
-                        </button>
+                    <Dropdown.Item
+                        as="button"
+                        className="d-flex align-items-center"
+                        active={mode === 'auto'}
+                        aria-pressed={mode === 'auto'}
+                        onClick={() => selectMode('auto')}
+                    >
+                        <svg className="bi me-2 opacity-50" aria-hidden="true">
+                            <use href="#circle-half"></use>
+                        </svg>
+                        Auto
+                        <svg className={`bi ms-auto ${mode === 'auto' ? '' : 'd-none'}`} aria-hidden="true">
+                            <use href="#check2"></use>
+                        </svg>
                     </Dropdown.Item>
                 </Dropdown.Menu>
             </Dropdown>

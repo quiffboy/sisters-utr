@@ -4,6 +4,7 @@ import { FaBars, FaBluesky, FaGlobe, FaXTwitter, FaBook, FaPaypal } from 'react-
 import { IoStarOutline } from 'react-icons/io5'
 import Button from 'react-bootstrap/Button'
 import Offcanvas from 'react-bootstrap/Offcanvas'
+//import { ModePicker } from './mode-picker'
 
 export function Header() {
     const [showNav, setShowNav] = useState(false)
@@ -27,60 +28,62 @@ export function Header() {
                         />
                         <span className="heading text-uppercase ls-1 d-none">utr.myheartland.co.uk</span>
                     </a>
-                    <nav className="d-none d-md-flex align-items-center" aria-label="Main navigation">
-                        <a href="https://myheartland.co.uk" className="me-3 text-white text-decoration-none" title="Heartland Forum">
-                            <FaGlobe className="mb-1" /> <span className="d-none d-xl-inline small">Heartland Forum</span>
-                        </a>
-                        <a href="https://sisterswiki.org" className="ms-3 me-3 text-white text-decoration-none" title="Sisters Wiki">
-                            <IoStarOutline className="mb-1" /> <span className="d-none d-xl-inline small">SistersWiki</span>
-                        </a>
-                        <a href="https://scrapbook.myheartland.co.uk" className="ms-3 me-3 text-white text-decoration-none" title="Sisters Scrapbook 1982 - 1985">
-                            <FaBook className="mb-1" /> <span className="d-none d-xl-inline small">Scrapbook 1982 - 1985</span>
-                        </a>
-                        <a href="https://x.com/heartlandforum" className="ms-3 me-3 text-white" title="Follow us on X/Twitter">
-                            <FaXTwitter className="mb-1" />
-                        </a>
-                        <a href="https://bsky.app/profile/heartlandforum.bsky.social" className="ms-3 me-3 text-white" title="Follow us on Bluesky">
-                            <FaBluesky className="mb-1" />
-                        </a>
-                        <a href="https://www.paypal.com/donate/?hosted_button_id=XA3HTJFWBN4WY" className="ms-3 me-2 text-white" title="Support us on PayPal">
-                            <FaPaypal className="mb-1" />
-                        </a>
-                    </nav>
-                    <Button
-                        className="d-md-none d-flex align-items-center justify-content-center"
-                        variant="outline-light"
-                        aria-label="Open navigation menu"
-                        aria-controls="nav"
-                        onClick={() => setShowNav(true)}
-                    >
-                        <FaBars className="d-block" />
-                    </Button>
+                    <div className="d-flex align-items-center gap-2">
+                        <nav className="d-none d-md-flex align-items-center" aria-label="Main navigation">
+                            <a href="https://myheartland.co.uk" className="me-3 text-white text-decoration-none" title="Heartland Forum">
+                                <FaGlobe className="mb-1" /> <span className="d-none d-xl-inline small">Heartland Forum</span>
+                            </a>
+                            <a href="https://sisterswiki.org" className="ms-3 me-3 text-white text-decoration-none" title="Sisters Wiki">
+                                <IoStarOutline className="mb-1" /> <span className="d-none d-xl-inline small">SistersWiki</span>
+                            </a>
+                            <a href="https://scrapbook.myheartland.co.uk" className="ms-3 me-3 text-white text-decoration-none" title="Sisters Scrapbook 1982 - 1985">
+                                <FaBook className="mb-1" /> <span className="d-none d-xl-inline small">Scrapbook 1982 - 1985</span>
+                            </a>
+                            <a href="https://x.com/heartlandforum" className="ms-3 me-3 text-white" title="Follow us on X/Twitter">
+                                <FaXTwitter className="mb-1" />
+                            </a>
+                            <a href="https://bsky.app/profile/heartlandforum.bsky.social" className="ms-3 me-3 text-white" title="Follow us on Bluesky">
+                                <FaBluesky className="mb-1" />
+                            </a>
+                            <a href="https://www.paypal.com/donate/?hosted_button_id=XA3HTJFWBN4WY" className="ms-3 me-2 text-white" title="Support us on PayPal">
+                                <FaPaypal className="mb-1" />
+                            </a>
+                        </nav>
+                        <Button
+                            className="d-md-none d-flex align-items-center justify-content-center"
+                            variant="outline-light"
+                            aria-label="Open navigation menu"
+                            aria-controls="nav"
+                            onClick={() => setShowNav(true)}
+                        >
+                            <FaBars className="d-block" />
+                        </Button>
+                    </div>
                 </div>
             </div>
             <Offcanvas className="d-md-none" show={showNav} onHide={() => setShowNav(false)} placement="end" data-bs-theme="dark">
                 <Offcanvas.Header closeButton>
-                    <Offcanvas.Title>Navigation</Offcanvas.Title>
+                    <Offcanvas.Title><span className="fs-4">Navigation</span></Offcanvas.Title>
                 </Offcanvas.Header>
                 <Offcanvas.Body>
-                    <nav className="nav flex-column" id="nav">
-                        <a href="https://myheartland.co.uk" className="nav-link text-white" title="Heartland Forum" onClick={() => setShowNav(false)}>
+                    <nav className="nav flex-column fs-5" id="nav">
+                        <a href="https://myheartland.co.uk" className="nav-link offcanvas-nav-link my-1" title="Heartland Forum" onClick={() => setShowNav(false)}>
                             <FaGlobe className="me-2 mb-1" />Heartland Forum
                         </a>
-                        <a href="https://sisterswiki.org" className="nav-link text-white" title="Sisters Wiki" onClick={() => setShowNav(false)}>
+                        <a href="https://sisterswiki.org" className="nav-link offcanvas-nav-link my-1" title="Sisters Wiki" onClick={() => setShowNav(false)}>
                             <IoStarOutline className="me-2 mb-1" />SistersWiki
                         </a>
-                        <a href="https://scrapbook.myheartland.co.uk" className="nav-link text-white" title="Sisters Scrapbook 1982 - 1985" onClick={() => setShowNav(false)}>
+                        <a href="https://scrapbook.myheartland.co.uk" className="nav-link offcanvas-nav-link my-1" title="Sisters Scrapbook 1982 - 1985" onClick={() => setShowNav(false)}>
                             <FaBook className="me-2 mb-1" />Scrapbook 1982 - 1985
                         </a>
-                        <a href="https://x.com/heartlandforum" className="nav-link text-white" title="Follow us on X/Twitter" onClick={() => setShowNav(false)}>
+                        <a href="https://x.com/heartlandforum" className="nav-link offcanvas-nav-link my-1" title="Follow us on X/Twitter" onClick={() => setShowNav(false)}>
                             <FaXTwitter className="me-2 mb-1" />X / Twitter
                         </a>
-                        <a href="https://bsky.app/profile/heartlandforum.bsky.social" className="nav-link text-white" title="Follow us on Bluesky" onClick={() => setShowNav(false)}>
+                        <a href="https://bsky.app/profile/heartlandforum.bsky.social" className="nav-link offcanvas-nav-link my-1" title="Follow us on Bluesky" onClick={() => setShowNav(false)}>
                             <FaBluesky className="me-2 mb-1" />Bluesky
                         </a>
                         <hr className="my-4" />
-                        <a href="https://www.paypal.com/donate/?hosted_button_id=XA3HTJFWBN4WY" className="nav-link text-white" title="Support us on PayPal" onClick={() => setShowNav(false)}>
+                        <a href="https://www.paypal.com/donate/?hosted_button_id=XA3HTJFWBN4WY" className="nav-link offcanvas-nav-link my-1" title="Support us on PayPal" onClick={() => setShowNav(false)}>
                             <FaPaypal className="me-2 mb-1" />Support us on PayPal
                         </a>
                     </nav>
