@@ -6,7 +6,7 @@ import { IoIosChatbubbles } from "react-icons/io";
 export const Footer = () => {
     const currentYear = new Date().getFullYear();;
     return (
-        <footer className="pb-3 pt-4" data-bs-theme="dark">
+        <footer className="pb-3 pt-4 bg-black" data-bs-theme="dark">
             <ScrollToTopButton />
             <div className="container">
                 <div className="row">

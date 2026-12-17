@@ -21,18 +21,15 @@ function App() {
 
   return (
     <>
-      <Header />
+      <div className="bg-utr">
+        <Header />
+        {(path === "/" || isVolumePage) && <About showQuote={path === "/"} />}
+      </div>
       <>
         {path === "/" ? (
-          <>
-            <About showQuote={true} />
-            <Covers />
-          </>
+          <Covers />
         ) : isVolumePage ? (
-          <>
-            <About showQuote={false} />
-            <Gallery volume={volume} />
-          </>
+          <Gallery volume={volume} />
         ) : (
           <div className="container py-5">
             <h1>Page not found</h1>

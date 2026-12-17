@@ -2,6 +2,26 @@
   letter-spacing: -1px;
 }
 
+.bg-utr {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.95)),
+    url(https://cf-assets.myheartland.co.uk/utr/1500x500.jpeg);
+  background-size: cover;
+  background-position: center;
+}
+
+.bg-utr-content {
+  background-color: #161616;
+}
+
+.navbar-fade {
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0.3));
+}
+
+.bg-utr-content .card {
+  --bs-card-bg: #222222;
+}
+
 .ls-2 {
   letter-spacing: -2px;
 }

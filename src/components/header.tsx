@@ -5,8 +5,8 @@ import { IoStarOutline } from 'react-icons/io5'
 export function Header() {
     return (
         <header data-bs-theme="dark">
-            <div className="navbar navbar-dark">
-                <div className="container border-bottom border-subtle pb-2">
+            <div className="navbar navbar-dark navbar-fade">
+                <div className="container pb-2">
                     <div>
                         <img src={heartlandLogo} alt="Heartland Logo" width="36" height="36" className="me-2 my-1" />
                         <span className="heading text-uppercase ls-1 d-none">utr.myheartland.co.uk</span>

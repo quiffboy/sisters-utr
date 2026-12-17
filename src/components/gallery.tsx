@@ -9,7 +9,7 @@ const totalEditions = Number(import.meta.env.VITE_TOTAL_EDITIONS);
 export const Gallery = ({ volume }: { volume: number }) => {
     const pageCount = getPageCount(volume);
     return (
-        <div className="album py-5 bg-body-tertiary">
+        <div className="album py-5 bg-utr-content">
             <div className="container">
                 <div className="row my-4">
                     <div className="col">
@@ -43,7 +43,7 @@ export const Gallery = ({ volume }: { volume: number }) => {
                         </Dropdown>
                     </div>
                 </div>
-                <div className="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+                <div className="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4">
                     {Array.from({ length: pageCount }, (_, index) => (
                         <div className="col" key={index + 1}>
                             <ImageCard volume={volume} page={index + 1} total={pageCount} height={thumbHeight} />
