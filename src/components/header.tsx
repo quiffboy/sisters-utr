@@ -4,6 +4,7 @@ import { FaBars, FaBluesky, FaGlobe, FaXTwitter, FaBook, FaPaypal } from 'react-
 import { IoStarOutline } from 'react-icons/io5'
 import Button from 'react-bootstrap/Button'
 import Offcanvas from 'react-bootstrap/Offcanvas'
+import Dropdown from 'react-bootstrap/Dropdown'
 //import { ModePicker } from './mode-picker'
 
 export function Header() {
@@ -36,9 +37,15 @@ export function Header() {
                             <a href="https://sisterswiki.org" className="ms-3 me-3 text-white text-decoration-none" title="Sisters Wiki">
                                 <IoStarOutline className="mb-1" /> <span className="d-none d-xl-inline small">SistersWiki</span>
                             </a>
-                            <a href="https://scrapbook.myheartland.co.uk" className="ms-3 me-3 text-white text-decoration-none" title="Sisters Scrapbook 1982 - 1985">
-                                <FaBook className="mb-1" /> <span className="d-none d-xl-inline small">Scrapbook 1982 - 1985</span>
-                            </a>
+                            <Dropdown className="ms-3 me-3">
+                                <Dropdown.Toggle variant="link" id="archive-dropdown" className="p-0 text-white text-decoration-none" title="Sisters archives">
+                                    <FaBook className="mb-1" /> <span className="d-none d-xl-inline small">Archive projects</span>
+                                </Dropdown.Toggle>
+                                <Dropdown.Menu>
+                                    <Dropdown.Item href="https://scrapbook.myheartland.co.uk">Scrapbook <span className="text-secondary">1982 - 1985</span></Dropdown.Item>
+                                    <Dropdown.Item href="https://utr.myheartland.co.uk/">Underneath The Rock <span className="text-secondary">1990 - 1997</span></Dropdown.Item>
+                                </Dropdown.Menu>
+                            </Dropdown>
                             <a href="https://x.com/heartlandforum" className="ms-3 me-3 text-white" title="Follow us on X/Twitter">
                                 <FaXTwitter className="mb-1" />
                             </a>
