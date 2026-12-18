@@ -7,7 +7,7 @@ const thumbHeight = parseInt(import.meta.env.VITE_THUMBNAIL_HEIGHT, 10);
 const totalEditions = Number(import.meta.env.VITE_TOTAL_EDITIONS);
 
 export const Gallery = ({ volume }: { volume: number }) => {
-    const dateKey = `VITE_GPS${volume}_DATE`;
+    const dateKey = `VITE_UTR${volume}_DATE`;
     const pubDate = import.meta.env[dateKey];
     const pageCount = getPageCount(volume);
     return (
